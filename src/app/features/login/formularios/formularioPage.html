@@ -1,0 +1,52 @@
+<h2>Login</h2>
+<div class="row">
+  <div class="col">
+
+    <form autocomplete="off"
+          [formGroup]="myForm"
+          (ngSubmit)="onSubmit()">
+
+   
+      <!-- Campo: Correo -->
+      <div class="mb-3 row">
+        <label class="col-sm-3 col-form-label">Correo</label>
+        <div class="col-sm-9">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Correo del usuario"
+            formControlName="correo"
+          />
+          @if (formUtils.isValidField(myForm,'correo')) {
+            <p>{{ formUtils.getFieldError(myForm,'correo') }}</p>
+          }
+        </div>
+      </div>
+
+      <!-- Campo: Contraseña -->
+      <div class="mb-3 row">
+        <label class="col-sm-3 col-form-label">Contraseña</label>
+        <div class="col-sm-9">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="contraseña del usuario"
+            formControlName="contraseña"
+          />
+          @if (formUtils.isValidField(myForm, 'contrasenia')) {
+            <p>{{ formUtils.getFieldError(myForm,'contrasenia') }}</p>
+          }
+        </div>
+      </div>
+      <!-- Botón -->
+      <div class="row">
+        <div class="col">
+          <button type="submit"
+                  class="btn btn-primary float-end">
+            Ingresar
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
